@@ -24,22 +24,22 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 0%,#3d2fa3 0%,var(--deep) 55%,#170f44 100%);color:#fff;padding:26px 0 34px;position:relative;overflow:hidden}
-.lg{position:absolute;top:14px;right:14px;z-index:3;min-height:40px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#3d2fa3 0%,var(--deep) 55%,#170f44 100%);color:#fff;padding:16px 0 22px;position:relative;overflow:hidden}
+.lg{flex:none;margin-left:auto;align-self:center;min-height:40px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .lg:hover{background:rgba(255,255,255,.22)}
 .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:56px solid rgba(255,106,77,.13)}
-.hg{display:grid;gap:26px;position:relative;z-index:1}
+.hg{display:grid;gap:16px;position:relative;z-index:1}
 @media(min-width:880px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:44px}.hero{padding:56px 0 64px}}
-.id{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.ph{flex:none;width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.id{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ph{flex:none;width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 @media(min-width:880px){.ph{width:120px;height:120px}}
-.id small{display:block;font-size:14px;opacity:.8;line-height:1.4}
-.hero h1{font-size:clamp(36px,8vw,54px);font-weight:800;letter-spacing:-.01em}
-.deg{margin:8px 0 0;font-size:16px;opacity:.9;line-height:1.5}
-.cn{font-family:"Anek Bangla",sans-serif;font-size:19px;font-weight:600;color:#ffb3a3}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.tags button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 13px;border-radius:30px;font:inherit;font-size:14.5px;color:#fff}
-.tags button{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.id small{display:block;flex:1;font-size:13px;opacity:.82;line-height:1.4}
+.hero h1{font-size:clamp(29px,7.4vw,46px);font-weight:700;letter-spacing:-.005em}
+.deg{margin:4px 0 0;font-size:15px;opacity:.9;line-height:1.45}
+.cn{font-family:"Anek Bangla",sans-serif;font-size:17px;font-weight:600;color:#ffb3a3}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.tags button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:3px 11px;border-radius:30px;font:inherit;font-size:14px;color:#fff}
+.tags button{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:34px}
 .tags button[aria-expanded=true]{background:var(--acc);border-color:var(--acc)}
 .tags button::after{content:"";width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .tags button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
@@ -51,19 +51,20 @@ a{color:inherit}
 .dz ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.45;color:#4a4470}
 .swipe{font-size:12.5px;opacity:.7;margin:2px 0 0}
 .swipe[hidden]{display:none}
-.cta{margin-top:22px}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:16px;font-weight:600;font-size:17px;text-decoration:none;border:0}
+.cta{margin-top:14px}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:9px}
+.info{grid-column:1/-1;min-height:44px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:15.5px}
+.info svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 12px;border-radius:14px;font-weight:600;font-size:16px;white-space:nowrap;text-decoration:none;border:0}
 .btn svg{width:20px;height:20px;flex:none}
 .call{background:var(--acc);color:#fff;box-shadow:0 10px 26px rgba(255,106,77,.35)}
 .wa{background:#fff;color:#14532d}
 .wa svg{color:var(--wa)}
 </style>
 <header class="hero">
-<button type="button" class="lg" id="lg" aria-label="Switch language">English</button>
 <div class="w hg">
 <div>
-<div class="id"><img class="ph" src="photo.jpg" alt="ডাঃ সন্দীপন ঘোষ" width="120" height="120"><small><span data-t="0">মনোরোগ ও স্নায়ুরোগ বিশেষজ্ঞ</span><br>WBMC Reg. No. 76015</small></div>
+<div class="id"><img class="ph" src="photo.jpg" alt="ডাঃ সন্দীপন ঘোষ" width="120" height="120"><small><span data-t="0">মনোরোগ ও স্নায়ুরোগ বিশেষজ্ঞ</span><br>WBMC Reg. No. 76015</small><button type="button" class="lg" id="lg" aria-label="Switch language">English</button></div>
 <h1><span data-t="1">ডাঃ সন্দীপন ঘোষ</span></h1>
 <p class="deg">MBBS, MD (Psychiatry)<br><span class="cn"><span data-t="2">কনসালট্যান্ট নিউরো-সাইকিয়াট্রিস্ট</span></span></p>
 <div class="tags" id="tags"></div>
@@ -72,19 +73,20 @@ a{color:inherit}
 <div class="cta">
 <a class="btn call" href="tel:+919046668281"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span data-t="4">কল করুন</span></a>
 <a class="btn wa" href="https://wa.me/917364038281"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="5">WhatsApp করুন</span></a>
+<a class="btn info" href="https://www.drsandipanpsychiatrist.in/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-t="46">ডাক্তারবাবুর সমস্ত তথ্য</span></a>
 </div>
 </div>
 
 <style>
-.today{background:rgba(255,255,255,.97);color:#1a1538;border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(8,4,40,.45)}
-.today h2{font-size:22px;display:flex;align-items:center;gap:8px}
+.today{background:rgba(255,255,255,.97);color:#1a1538;border-radius:22px;padding:14px 14px 12px;box-shadow:0 24px 60px rgba(8,4,40,.45)}
+.today h2{font-size:20px;display:flex;align-items:center;gap:8px}
 .today h2 i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(255,106,77,.2)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}
-.days button{border:0;background:#f1eeff;color:#3a3266;border-radius:12px;min-height:46px;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer;padding:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
+.days button{border:0;background:#f1eeff;color:#3a3266;border-radius:12px;min-height:42px;font:600 14.5px "Hind Siliguri",sans-serif;cursor:pointer;padding:0}
 .days button[aria-pressed=true]{background:var(--deep);color:#fff}
 .days button.td{box-shadow:inset 0 0 0 2px var(--acc)}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.tl li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:#f8f6ff}
+.tl li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:#f8f6ff}
 .tl b{display:block;font-family:"Anek Bangla",sans-serif;font-size:18.5px;font-weight:600;line-height:1.2}
 .tl span{font-size:13.5px;color:#6a6490}
 .tl .f{margin-left:auto;text-align:right;flex:none}
@@ -328,7 +330,7 @@ const GE=[
 ['Anxiety & panic in children',['Fear of going to school','Frequent stomach aches, headaches','Fear of being away from parents','Sudden racing heart, intense fear']],
 ['Others',['Late speech, poor eye contact (Autism)','Bedwetting beyond the expected age','Learning difficulties','Mobile addiction']]]]
 ];
-const T=["Psychiatrist &amp; Neuropsychiatrist", "Dr. Sandipan Ghosh", "Consultant Neuropsychiatrist", "Swipe for more →", "Call now", "WhatsApp", "All chambers", "Tap a number to call directly. Please call ahead to book your name.", "1", "2", "3", "Call the chamber number", "From the list above", "No answer? Alternate number", "Still no answer? WhatsApp", "Frequently asked questions", "Can mental illness be cured completely?", "Yes, many people recover completely. Timely treatment, counselling when needed and a few lifestyle changes together bring most people back to a normal life.", "Do psychiatric medicines have to be taken for life?", "Usually not. In most cases the doctor gradually tapers and stops the medicine after a set period. If the illness is long-standing or keeps coming back, medicine may be needed for longer under the doctor’s supervision.", "Are psychiatric medicines addictive?", "Most are not. A few carry a risk of dependence, so never increase, reduce or suddenly stop a dose on your own without the doctor’s advice.", "Does mental illness mean going “mad”?", "Not at all. Mental illness means changes in thinking, mood, sleep or behaviour that disrupt daily life. Like any illness of the body, it is an illness — and it is treatable.", "What happens at the first visit?", "The doctor listens carefully to your problem, asks the necessary questions, makes a diagnosis and starts treatment — medicine, counselling or both. Bring previous prescriptions, current medicines and reports (blood tests, CT, MRI, EEG); if possible, bring a family member along.", "How do I get an appointment? Do I need to book?", "Call the number of the chamber you want to visit and book your name in advance. If no one answers, call the alternate number <a href=\"tel:+919046668281\">90466 68281<\/a>; if there is still no answer, WhatsApp <a href=\"https://wa.me/917364038281\">73640 38281<\/a>.", "Will my problem be kept confidential?", "Yes. Your problem and treatment are kept completely confidential.", "Learn about online consultation", "By audio call or WhatsApp video call", "First visit", "From second visit", "₹800", "₹600", "The doctor will call you by audio or WhatsApp video call, learn about your problem in detail, then make a diagnosis and provide treatment or counselling.", "Book with confidence — you will receive modern, evidence-based treatment and advice.", "Treatment is given through medicines and counselling (short supportive) as your problem requires.", "Pay in advance and send a screenshot; the date and time of your consultation will be shared shortly. Consultations are usually between 6 pm and 9 pm.", "A photo of the prescription will be sent to your WhatsApp, which you can show at any medicine shop or use to buy online. Good brands are prescribed, so the medicines are available everywhere.", "For payment, first send a request on WhatsApp to <a href=\"https://wa.me/917364038281\">73640 38281<\/a> (Mrs. Bishakha Ghosh), then pay by UPI and send the screenshot. Please mention your name and age.", "Contact on WhatsApp", "<b>Emergency:<\/b> If you have thoughts of harming yourself or anyone else, do not wait — call Tele MANAS <a href=\"tel:14416\"><b>14416<\/b><\/a> (free, 24 hours) or the emergency number <a href=\"tel:112\"><b>112<\/b><\/a>, or go to the nearest hospital.", "Dr. Sandipan Ghosh", "Website"];
+const T=["Psychiatrist &amp; Neuropsychiatrist", "Dr. Sandipan Ghosh", "Consultant Neuropsychiatrist", "Swipe for more →", "Call now", "WhatsApp", "All chambers", "Tap a number to call directly. Please call ahead to book your name.", "1", "2", "3", "Call the chamber number", "From the list above", "No answer? Alternate number", "Still no answer? WhatsApp", "Frequently asked questions", "Can mental illness be cured completely?", "Yes, many people recover completely. Timely treatment, counselling when needed and a few lifestyle changes together bring most people back to a normal life.", "Do psychiatric medicines have to be taken for life?", "Usually not. In most cases the doctor gradually tapers and stops the medicine after a set period. If the illness is long-standing or keeps coming back, medicine may be needed for longer under the doctor’s supervision.", "Are psychiatric medicines addictive?", "Most are not. A few carry a risk of dependence, so never increase, reduce or suddenly stop a dose on your own without the doctor’s advice.", "Does mental illness mean going “mad”?", "Not at all. Mental illness means changes in thinking, mood, sleep or behaviour that disrupt daily life. Like any illness of the body, it is an illness — and it is treatable.", "What happens at the first visit?", "The doctor listens carefully to your problem, asks the necessary questions, makes a diagnosis and starts treatment — medicine, counselling or both. Bring previous prescriptions, current medicines and reports (blood tests, CT, MRI, EEG); if possible, bring a family member along.", "How do I get an appointment? Do I need to book?", "Call the number of the chamber you want to visit and book your name in advance. If no one answers, call the alternate number <a href=\"tel:+919046668281\">90466 68281<\/a>; if there is still no answer, WhatsApp <a href=\"https://wa.me/917364038281\">73640 38281<\/a>.", "Will my problem be kept confidential?", "Yes. Your problem and treatment are kept completely confidential.", "Learn about online consultation", "By audio call or WhatsApp video call", "First visit", "From second visit", "₹800", "₹600", "The doctor will call you by audio or WhatsApp video call, learn about your problem in detail, then make a diagnosis and provide treatment or counselling.", "Book with confidence — you will receive modern, evidence-based treatment and advice.", "Treatment is given through medicines and counselling (short supportive) as your problem requires.", "Pay in advance and send a screenshot; the date and time of your consultation will be shared shortly. Consultations are usually between 6 pm and 9 pm.", "A photo of the prescription will be sent to your WhatsApp, which you can show at any medicine shop or use to buy online. Good brands are prescribed, so the medicines are available everywhere.", "For payment, first send a request on WhatsApp to <a href=\"https://wa.me/917364038281\">73640 38281<\/a> (Mrs. Bishakha Ghosh), then pay by UPI and send the screenshot. Please mention your name and age.", "Contact on WhatsApp", "<b>Emergency:<\/b> If you have thoughts of harming yourself or anyone else, do not wait — call Tele MANAS <a href=\"tel:14416\"><b>14416<\/b><\/a> (free, 24 hours) or the emergency number <a href=\"tel:112\"><b>112<\/b><\/a>, or go to the nearest hospital.", "Dr. Sandipan Ghosh", "Website", "Everything about the doctor"];
 const NE={'পশ্চিম মেদিনীপুর':'Paschim Medinipur','বাঁকুড়া':'Bankura','ঝাড়গ্রাম':'Jhargram','পূর্ব মেদিনীপুর':'Purba Medinipur','কলকাতা':'Kolkata','চন্দ্রকোনা রোড':'Chandrakona Road','মেদিনীপুর':'Medinipur','ঘাটাল':'Ghatal','কেশপুর':'Keshpur','ডেবরা':'Debra','খড়গপুর':'Kharagpur','কলমিজোড়':'Kalmijol','চন্দ্রকোনা টাউন':'Chandrakona Town','সোনাখালি':'Sonakhali','বিষ্ণুপুর':'Bishnupur','কোতুলপুর':'Kotulpur','বামুনাইরী মোড়':'Bamunairi More','গোপীবল্লভপুর':'Gopiballavpur','কোলাঘাট':'Kolaghat','বেহালা':'Behala'};
 const DE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DFE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let en=false;
