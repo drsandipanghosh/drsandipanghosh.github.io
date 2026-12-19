@@ -13,6 +13,7 @@
 /* সাদার উপর মেরুন (#7d1622) আর সবুজ (#1c8a3a); বাংলা সংখ্যা Noto Sans Bengali-তে, বাকি লেখা Hind Siliguri */
 :root{--m:#7d1622;--g:#1c8a3a;--bg:#fff;--ink:#1d1416;--mut:#665a5c;--card:#fff;--soft:#f7efee;--line:#eee3e1;--f:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:var(--f);line-height:1.2;margin:0;font-weight:700}
 a{color:inherit}svg{display:block}
@@ -25,7 +26,7 @@ a{color:inherit}svg{display:block}
 
 
 <style>
-.hero{background:linear-gradient(180deg,#fff 0%,#fdf6f5 100%);padding:14px 0 100px;position:relative;overflow:hidden;border-top:5px solid;border-image:linear-gradient(90deg,var(--m),var(--g)) 1}
+.hero{background:linear-gradient(180deg,#fff 0%,#fdf6f5 100%);padding:12px 0 70px;position:relative;overflow:hidden;border-top:5px solid;border-image:linear-gradient(90deg,var(--m),var(--g)) 1}
 .bgw,.bgl{position:absolute;pointer-events:none}
 /* ঢেউ */
 .bgw{left:0;right:0;bottom:0;height:130px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C200 10 400 110 600 60 S1000 10 1200 55 V120 H0Z' fill='%231c8a3a' fill-opacity='.16'/%3E%3Cpath d='M0 80 C250 40 450 120 700 78 S1050 40 1200 82 V120 H0Z' fill='%237d1622' fill-opacity='.16'/%3E%3C/svg%3E") bottom/1200px 100% repeat-x;animation:wave 14s linear infinite}
@@ -36,28 +37,27 @@ a{color:inherit}svg{display:block}
 :root[data-d="2"] .bgl{animation:float 7s ease-in-out infinite alternate}
 @keyframes float{0%{transform:translate(0,0)}50%{transform:translate(-12%,9%)}100%{transform:translate(9%,-7%)}}
 
-.top{position:relative;z-index:2;display:flex;justify-content:flex-end;margin-bottom:6px}
-.lg{min-height:32px;padding:0 14px;border-radius:20px;border:1.5px solid #e6d3d0;background:#fff;color:var(--m);font:600 13.5px var(--f);cursor:pointer}
-.id{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.ph{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 3px var(--g),0 10px 26px rgba(0,0,0,.18)}
-.hero h1{font-size:clamp(26px,7vw,40px);color:var(--m)}
-.deg{margin:2px 0 0;font-size:14.5px;color:#4d4244;line-height:1.45}
-.deg b{display:block;color:var(--g);font-size:16px;font-weight:600}
-.lead{position:relative;z-index:1;margin:12px 0 0;font-size:15px;color:#4d4244;max-width:560px}
-.strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;max-width:560px;background:rgba(255,255,255,.88);border:1px solid #efdcd9;border-radius:12px;padding:6px 0;box-shadow:0 4px 14px rgba(125,22,34,.06)}
+.lg{flex:none;align-self:flex-start;margin-left:auto;min-height:32px;padding:0 12px;border-radius:20px;border:1.5px solid #e6d3d0;background:#fff;color:var(--m);font:600 13.5px var(--f);cursor:pointer}
+.id{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.ph{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 3px var(--g),0 10px 26px rgba(0,0,0,.18)}
+.hero h1{font-size:clamp(22px,6.2vw,36px);color:var(--m)}
+.deg{margin:2px 0 0;font-size:13.5px;color:#4d4244;line-height:1.45}
+.deg b{display:block;color:var(--g);font-size:15px;font-weight:600}
+.lead{position:relative;z-index:1;margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#4d4244;max-width:560px}
+.strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;max-width:560px;background:rgba(255,255,255,.88);border:1px solid #efdcd9;border-radius:12px;padding:6px 0;box-shadow:0 4px 14px rgba(125,22,34,.06)}
 .strip div{text-align:center;line-height:1.2;padding:0 4px}
 .strip div+div{border-left:1px solid #efdcd9}
 .strip b{font-size:16px;color:var(--m);font-variant-numeric:tabular-nums}
 .strip b i{font-style:normal;color:#f5b301}
-.strip small{display:block;font-size:11.5px;color:#4d4244}
+.strip small{display:block;font-size:12.5px;color:#4d4244}
 </style>
 <header class="hero">
 <div class="bgl"></div><div class="bgw"></div>
 <div class="w">
-<div class="top"><button type="button" class="lg" id="lg">English</button></div>
 <div class="id">
 <img class="ph" src="photo.jpg" alt="ডাঃ সন্দীপন ঘোষ" width="84" height="84">
 <div><h1 data-en="Dr. Sandipan Ghosh">ডাঃ সন্দীপন ঘোষ</h1><p class="deg"><b data-en="Consultant Neuropsychiatrist">কনসালট্যান্ট নিউরো-সাইকিয়াট্রিস্ট</b>MBBS, MD (Psychiatry)</p></div>
+<button type="button" class="lg" id="lg">English</button>
 </div>
 <p class="lead" data-en="Treatment for mental illness, nerve and brain problems, sexual problems and addiction.">মানসিক রোগ, নার্ভ ও ব্রেনের সমস্যা, যৌন সমস্যা ও নেশামুক্তির চিকিৎসা।</p>
 <div class="strip">
@@ -69,19 +69,19 @@ a{color:inherit}svg{display:block}
 </header>
 
 <style>
-.pickwrap{margin-top:-74px;position:relative;z-index:2}
+.pickwrap{margin-top:-52px;position:relative;z-index:2}
 .pick{background:#fff;border-radius:22px;padding:0 14px 14px;box-shadow:0 18px 50px rgba(20,5,10,.16);border:1px solid #f0e6e4;overflow:hidden}
-.ask{margin:0 -14px 14px;padding:14px 14px 10px;background:linear-gradient(135deg,#7d1622,#5e1019);text-align:center;color:#fff}
-.ask h2{font-size:21px;background:linear-gradient(100deg,#fff 40%,#ffd36b 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 3.5s linear infinite}
+.ask{margin:0 -14px 12px;padding:12px 14px 8px;background:linear-gradient(135deg,#7d1622,#5e1019);text-align:center;color:#fff}
+.ask h2{font-size:20px;background:linear-gradient(100deg,#fff 40%,#ffd36b 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 3.5s linear infinite}
 @keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
 .ask p{font-size:13.5px;color:#f6dcdc;margin:2px 0 0}
-.arw{width:26px;height:26px;margin:6px auto 0;color:#fff;animation:bob 1.4s ease-in-out infinite}
+.arw{width:22px;height:22px;margin:2px auto 0;color:#fff;animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.dg button{position:relative;overflow:hidden;border:2px solid #ecd9d6;background:#fff;border-radius:16px;min-height:64px;padding:8px 10px;cursor:pointer;font:700 17px/1.25 var(--f);color:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .15s,background .2s}
+.dg button{position:relative;overflow:hidden;border:2px solid #ecd9d6;background:#fff;border-radius:16px;min-height:58px;padding:6px 10px;cursor:pointer;font:700 17px/1.25 var(--f);color:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .15s,background .2s}
 .dg button small{font:500 12.5px var(--f);color:#7a6d70}
 .dg button:active{transform:scale(.97)}
-.dg button.main{grid-column:1/-1;min-height:76px;font-size:21px;border:0;background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(28,138,58,.28)}
+.dg button.main{grid-column:1/-1;min-height:66px;font-size:21px;border:0;background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(28,138,58,.28)}
 .dg button.main small{color:rgba(255,255,255,.9);font-size:13px}
 .dg button.main::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:gl 2.8s ease-in-out infinite}
 @keyframes gl{0%,30%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
