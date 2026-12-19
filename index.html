@@ -340,7 +340,12 @@ const DF=['রবিবার','সোমবার','মঙ্গলবার','
 const Q=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const today=new Date().getDay();
 
-// [নাম bn, en, বার, ২ সপ্তাহ অন্তর?, ফি, ফোন, ঠিকানা bn, ঠিকানা en (ম্যাপের জন্য), সময় bn, সময় en]
+// [নাম bn, en, বার, ২ সপ্তাহ অন্তর?, ফি, ফোন, ঠিকানা bn, ঠিকানা en (ম্যাপের জন্য), সময় bn, সময় en, পালা শুরুর তারিখ]
+// শনিবার পালা করে: ১৯ ডিসেম্বর ২০২৬ কোলাঘাট + বেহালা, ২৬ ডিসেম্বর ঝাড়গ্রাম + গোপীবল্লভপুর, তারপর প্রতি ১৪ দিন অন্তর
+const chOn=(ds,anc,dt)=>{if(!ds.includes(dt.getDay()))return false;if(!anc)return true;const a=new Date(anc+'T00:00:00'),b=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());return Math.abs(Math.round((b-a)/864e5/7))%2===0};
+const chNext=(ds,anc)=>{const t=new Date();t.setHours(0,0,0,0);for(let i=0;i<15;i++){if(chOn(ds,anc,t))return new Date(t);t.setDate(t.getDate()+1)}return null};
+const MNB=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],MNE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=d=>en?d.getDate()+' '+MNE[d.getMonth()]:bn(d.getDate())+' '+MNB[d.getMonth()];
 const C=[
  ['পশ্চিম মেদিনীপুর','Paschim Medinipur',1,[
   ['মেদিনীপুর শহর','Medinipur Town',[1,4],0,500,'7501415524','কল্পতরু মেডিকেল, ওল্ড এলআইসি মোড়, ৭/১০, স্পন্দন হাসপাতালের কাছে, রবীন্দ্র নগর, মেদিনীপুর, পশ্চিমবঙ্গ – ৭২১১০১','Kalpataru Medical, Old LIC More, 7/10, near Spandan Hospital, Rabindra Nagar, Midnapore, West Bengal – 721101','সোমবার বিকেল ৩টে, বৃহস্পতিবার সকাল ৯টা থেকে','Monday from 3 pm, Thursday from 9 am'],
@@ -357,12 +362,12 @@ const C=[
   ['বামুনাইরি মোড়','Bamunairi More',[3],0,400,'6294099827','মা লক্ষ্মী মেডিকেল, গ্রাউন্ড ফ্লোর, জে জে মির্জাপুর, স্টেট হাইওয়ে ২, বামুনাইরি মোড়, বাঁকুড়া – ৭২২১৫৪, পশ্চিমবঙ্গ','Maa Laxmi Medical, Ground Floor, J J Mirzapur, State Highway 2, Bamunairi More, Bankura – 722154, West Bengal','দুপুর ১২টা থেকে','From 12 noon'],
   ['কোতুলপুর','Kotulpur',[3],0,400,'6294099827','দামোদর মেডিকেল, ২, এসএইচ ২, কোতুলপুর, পশ্চিমবঙ্গ – ৭২২১৪১','Damodar Medical, 2, SH 2, Kotulpur, West Bengal – 722141','বিকেল ৩টে থেকে','From 3 pm']]],
  ['ঝাড়গ্রাম','Jhargram',0,[
-  ['ঝাড়গ্রাম','Jhargram',[6],1,400,'7586912497','নিউ উপশম, ওল্ড এলআইসি মোড়, রঘুনাথপুর, ঝাড়গ্রাম, পশ্চিমবঙ্গ – ৭২১৫০৭','New Upasam, Old LIC More, Raghunathpur, Jhargram, West Bengal – 721507','সকাল ৯টা থেকে','From 9 am'],
-  ['গোপীবল্লভপুর','Gopiballavpur',[6],1,350,'7586912497','সাম স্ক্যান সেন্টার, নিউ হসপিটাল রোড, গোপীবল্লভপুর মাল্টিস্পেশালিটি হাসপাতালের সামনে, গোপীবল্লভপুর, ঝাড়গ্রাম, পশ্চিমবঙ্গ – ৭২১৫০৬','Sum Scan Centre, New Hospital Road, in front of Gopiballavpur Multispeciality Hospital, Gopiballavpur, Jhargram, West Bengal – 721506','দুপুর ২টো থেকে','From 2 pm']]],
+  ['ঝাড়গ্রাম','Jhargram',[6],1,400,'7586912497','নিউ উপশম, ওল্ড এলআইসি মোড়, রঘুনাথপুর, ঝাড়গ্রাম, পশ্চিমবঙ্গ – ৭২১৫০৭','New Upasam, Old LIC More, Raghunathpur, Jhargram, West Bengal – 721507','সকাল ৯টা থেকে','From 9 am','2026-12-26'],
+  ['গোপীবল্লভপুর','Gopiballavpur',[6],1,350,'7586912497','সাম স্ক্যান সেন্টার, নিউ হসপিটাল রোড, গোপীবল্লভপুর মাল্টিস্পেশালিটি হাসপাতালের সামনে, গোপীবল্লভপুর, ঝাড়গ্রাম, পশ্চিমবঙ্গ – ৭২১৫০৬','Sum Scan Centre, New Hospital Road, in front of Gopiballavpur Multispeciality Hospital, Gopiballavpur, Jhargram, West Bengal – 721506','দুপুর ২টো থেকে','From 2 pm','2026-12-26']]],
  ['পূর্ব মেদিনীপুর','Purba Medinipur',0,[
-  ['কোলাঘাট','Kolaghat',[6],1,400,'9046668281','মেডিওন ডায়াগনস্টিক সেন্টার, বিডিও অফিসের কাছে, পাইকপাড়ি, ছাতিণ্ডা, কোলাঘাট, পশ্চিমবঙ্গ – ৭২১১৩৪','Medione Diagnostic Centre, near BDO Office, Paikpari, Chhatinda, Kolaghat, West Bengal – 721134','সকাল ১০টা থেকে','From 10 am']]],
+  ['কোলাঘাট','Kolaghat',[6],1,400,'9046668281','মেডিওন ডায়াগনস্টিক সেন্টার, বিডিও অফিসের কাছে, পাইকপাড়ি, ছাতিণ্ডা, কোলাঘাট, পশ্চিমবঙ্গ – ৭২১১৩৪','Medione Diagnostic Centre, near BDO Office, Paikpari, Chhatinda, Kolaghat, West Bengal – 721134','সকাল ১০টা থেকে','From 10 am','2026-12-19']]],
  ['কলকাতা','Kolkata',0,[
-  ['বেহালা','Behala',[6],1,600,'9046668281','বেহালা, কলকাতা, পশ্চিমবঙ্গ','Behala, Kolkata, West Bengal','দুপুর ৩টে থেকে','From 3 pm']]]
+  ['বেহালা','Behala',[6],1,600,'9046668281','বেহালা, কলকাতা, পশ্চিমবঙ্গ','Behala, Kolkata, West Bengal','দুপুর ৩টে থেকে','From 3 pm','2026-12-19']]]
 ];
 const dg=document.getElementById('dg'),list=document.getElementById('list');
 let openD=-1;
@@ -371,11 +376,11 @@ const drawList=()=>{
  if(openD<0){list.hidden=true;return}
  const [n,ne,,l]=C[openD];
  list.innerHTML=`<div class="lh"><h3>${L(n,ne)}</h3><small>${en?l.length+(l.length>1?' chambers':' chamber'):bn(l.length)+'টি চেম্বার'}</small></div>`+
-  l.map(([c,ce,ds,f,fee,p,ab,ae,tb,te],k)=>{
-   const on=ds.includes(today);
+  l.map(([c,ce,ds,f,fee,p,ab,ae,tb,te,anc],k)=>{
+   const on=chOn(ds,anc,new Date()),nx=anc&&!on?chNext(ds,anc):null;
    const tag=on?`<span class="tag">${f?L('আজ বসার দিন','Today (alternate)'):L('আজ বসছেন','Open today')}</span>`:'';
    const day=en?(f?'Every 2 weeks, ':'Every ')+ds.map(d=>DE[d]).join(' & '):(f?'প্রতি ২ সপ্তাহ অন্তর ':'প্রতি ')+ds.map(d=>DF[d]).join(' ও ');
-   return `<div class="ch${on?' td':''}" style="animation-delay:${k*40}ms"><div class="cr"><div class="x"><b>${L(c,ce)}${tag}</b><span class="dy">${day}</span>${tb?`<span class="tm">${L('সময়: ','Time: ')}${L(tb,te)}</span>`:''}<span class="fe">${L('ফি','Fee')} <b>₹${N(fee)}</b></span></div></div><address>${L(ab,ae)}</address><div class="cb"><a class="call" href="tel:+91${p}">${PH}<span>${L('কল করুন','Call')}<small>${ph(p)}</small></span></a><a class="map" href="${Q(ae)}" target="_blank" rel="noopener">${PIN}${L('ম্যাপে দেখুন','Map')}</a></div></div>`}).join('')+
+   return `<div class="ch${on?' td':''}" style="animation-delay:${k*40}ms"><div class="cr"><div class="x"><b>${L(c,ce)}${tag}</b><span class="dy">${day}</span>${nx?`<span class="dy">${L("পরের বসার দিন: ","Next sitting: ")}<strong style="color:#1c8a3a">${fd(nx)}</strong></span>`:''}${tb?`<span class="tm">${L('সময়: ','Time: ')}${L(tb,te)}</span>`:''}<span class="fe">${L('ফি','Fee')} <b>₹${N(fee)}</b></span></div></div><address>${L(ab,ae)}</address><div class="cb"><a class="call" href="tel:+91${p}">${PH}<span>${L('কল করুন','Call')}<small>${ph(p)}</small></span></a><a class="map" href="${Q(ae)}" target="_blank" rel="noopener">${PIN}${L('ম্যাপে দেখুন','Map')}</a></div></div>`}).join('')+
   `<div class="fb"><b style="color:#3d3335">${L('সময়গুলো আনুমানিক, বদলাতে পারে — আসার আগে অবশ্যই ফোন করে নিশ্চিত হয়ে নিন।','Times are approximate and may change — please call to confirm before coming.')}</b><br>${L(`ফোনে না পেলে বিকল্প নম্বর <a href="tel:+919046668281">90466 68281</a>, তাতেও না পেলে WhatsApp <a href="https://wa.me/917364038281">73640 38281</a>। ২ সপ্তাহ অন্তর বসা চেম্বারের তারিখ ফোন করে জেনে নিন। দূরে থাকলে <a href="#oh">অনলাইনে দেখানোর ব্যবস্থা</a> আছে।`,`No answer? Call <a href="tel:+919046668281">90466 68281</a>, then WhatsApp <a href="https://wa.me/917364038281">73640 38281</a>. For alternate-week chambers, please call to confirm the date. Live far away? <a href="#oh">Online consultation</a> is available.`)}</div>`;
  list.hidden=false;
 };
